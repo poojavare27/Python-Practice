@@ -3555,22 +3555,30 @@
 # except ValidationError as e:
 #     print(e)
 
-print("-"*20)
+# print("-"*20)
 #2. model_validate_json()-validates JSON data directly and creates a Pydantic model instance.
 
-from pydantic import BaseModel
+# from pydantic import BaseModel
 
-class Student(BaseModel):
-    name : str
-    age : int
-    marks :float
+# class Student(BaseModel):
+#     name : str
+#     age : int
+#     marks :float
 
-json_data = """
-{"name" : "pooja",
-"age" : 27,
-"marks" : 85.5}"""
+# json_data = """
+# {"name" : "pooja",
+# "age" : 27,
+# "marks" : 85.5}"""
 
-student = Student.model_validate_json(json_data)
+# student = Student.model_validate_json(json_data)
 
-print(student)
-print(type(student))
+# print(student)
+# print(type(student))
+
+print("-"*20)
+
+#Topic 14: Serialization in Pydantic
+#Serialization.-Serialization means converting a Pydantic model object into a format such as a Python dictionary or JSON string so that the data can be stored or transmitted.
+
+
+
