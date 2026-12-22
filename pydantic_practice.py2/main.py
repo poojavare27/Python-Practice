@@ -1485,7 +1485,7 @@
 
 # print(student)
 
-print("="*100)
+# print("="*100)
 # from pydantic import BaseModel,field_validator
 # class Student(BaseModel):
 #     age : int
@@ -1500,7 +1500,7 @@ print("="*100)
 # student = Student(age=35)
 # print(student)
 
-print("="*100)
+# print("="*100)
 
 # from pydantic import BaseModel,field_validator
 # class Student(BaseModel):
@@ -1521,7 +1521,7 @@ print("="*100)
 
 #before validator
 
-print("="*100)
+# print("="*100)
 
 # from pydantic import BaseModel ,field_validator
 
@@ -1536,7 +1536,7 @@ print("="*100)
 # student = Student(name= "  pooja   ")
 # print(student)
 
-print("="*100)
+# print("="*100)
 
 #plain validator
 
@@ -1553,7 +1553,7 @@ print("="*100)
 
 # print(student)
 
-print("="*100)
+# print("="*100)
 
 # from pydantic import BaseModel, field_validator
 # class Student(BaseModel):
@@ -2012,26 +2012,26 @@ print("="*100)
 # )
 # print(order)
 
-print("-"*100)
+# print("-"*100)
 
-from typing import Annotated
-from pydantic import BaseModel, Field
+# from typing import Annotated
+# from pydantic import BaseModel, Field
 
-Username = Annotated[
-    str,
-    Field(
-        min_lenght =3,
-        max_lenght =20,
-        patteren = r"^[a-zA-Z0-9]+$"
-    )
-]
+# Username = Annotated[
+#     str,
+#     Field(
+#         min_lenght =3,
+#         max_lenght =20,
+#         patteren = r"^[a-zA-Z0-9]+$"
+#     )
+# ]
 
-class User(BaseModel):
+# class User(BaseModel):
 
-    username : Username
+#     username : Username
 
-user = User(username="Pooja123")   
-print(user)
+# user = User(username="Pooja123")   
+# print(user)
 
 #Custom type using a reusable validator
 # print("-"*40)
@@ -2178,22 +2178,1399 @@ print(user)
 # print(product1.final_price)
 # print(product1.model_dump())
 
-print("-"*40)
+# print("-"*40)
+
+# from pydantic import BaseModel
+# class product(BaseModel):
+#     name :str
+#     price : float
+#     quantity : int
+# print(product.model_json_schema())
+
+
+
+# from pydantic import BaseModel, Field
+
+# class Product(BaseModel):
+#     name: str = Field(description="Product name")
+#     price: float = Field(gt=0, description="Product price")
+#     quantity: int = Field(default=1, ge=1)
+
+# print(Product.model_json_schema())
+
+
+
+
+
+
+
+#-------- 16-12-2026--------------
+# print("-"*100)
+
+# from typing import Annotated
+# from pydantic import BaseModel,Field, ValidationError
+# class Employee(BaseModel):
+#     name : Annotated[str,Field(min_length=3)]
+#     age: Annotated[int ,Field(ge=18)]
+#     salary: Annotated[float,Field(gt=0)]
+# try:
+#     emp = Employee(
+#     name = 'Po',
+#     age = 15,
+#     salary =5000
+# )
+#     print(emp)
+# except ValidationError:
+#     print("Invalid values , values mustbe in the given range")
+
+# print("-"*100)
+
+
+# from typing import Annotated
+# from pydantic import BaseModel, Field, ValidationError
+
+# AdultAge = Annotated[int, Field(ge=18)]
+
+
+# class Employee(BaseModel):
+#     name: str
+#     age: AdultAge
+
+
+# class Customer(BaseModel):
+#     name: str
+#     age: AdultAge
+
+
+# # Employee Input
+# while True:
+#     try:
+#         emp_name = input("Enter Employee name: ")
+#         emp_age = int(input("Enter Employee age: "))
+
+#         emp = Employee(name=emp_name, age=emp_age)
+
+#         break
+
+#     except ValidationError as e:
+#         print("Employee Validation Error:")
+#         print(e)
+
+#     except ValueError:
+#         print("Please enter age as a valid number!")
+
+
+# # Customer Input
+# while True:
+#     try:
+#         cust_name = input("\nEnter Customer name: ")
+#         cust_age = int(input("Enter Customer age: "))
+
+#         cust = Customer(name=cust_name, age=cust_age)
+
+#         break
+
+#     except ValidationError as e:
+#         print("Customer Validation Error:")
+#         print(e)
+
+#     except ValueError:
+#         print("Please enter age as a valid number!")
+
+
+# # Display Details
+# print("\n========== Employee Details ==========")
+# print(emp)
+
+# print("\n========== Customer Details ==========")
+# print(cust)
+
+
+
+#---------------------------17-12-2026-------------------------
+#type coercion
+
+# print("-"*100)
+
+# from pydantic import BaseModel
+
+# class Employee(BaseModel):
+#     age : int
+# emp = Employee(age="25")
+# print(emp.age)
+# print(type(emp.age))
+    
+
+# print("-"*100)
+
+# from pydantic import BaseModel,ConfigDict,ValidationError
+
+# class Employee(BaseModel):
+#         model_config = ConfigDict(strict = True)
+#         age : int
+# try:
+#     emp = Employee(age = "25")
+#     print(emp.age)
+#     print(type(emp.age))
+
+# except ValidationError as e:
+#     print("age should be in int")
+
+# print("-"*100)
+
+# from pydantic import BaseModel , Field
+
+# class product(BaseModel):
+#     price : float = Field(strict=True)
+#     quantity : int
+
+# p1 = product(price = 100.5 , quantity = "5")
+# print(p1)
+
+# print("-"*100)
+
+# from typing import Annotated
+# from pydantic import BaseModel,Field
+
+# class student(BaseModel):
+#     age : Annotated[int , Field(strict = True)]
+# s1 = student(age = 20)
+# print(s1)
+
+# print("-"*100)
+
+# from pydantic import BaseModel ,EmailStr
+
+# class User(BaseModel):
+#     name : str
+#     email :EmailStr
+# user = User(
+#     name = "pooja",
+#     email = "pooja@gmail.com"
+# )
+
+# print(user.email)
+
+
+
+# from pydantic import BaseModel, EmailStr, ValidationError
+
+# class User(BaseModel):
+#     name: str
+#     email: EmailStr
+
+# try:
+#     user = User(
+#         name="Pooja",
+#         email="poojagmail.com"
+#     )
+#     print(user.email)
+
+# except ValidationError as e:
+#     print(e)
+
+# print("-"*100)
+
+# from pydantic import BaseModel ,HttpUrl
+
+# class website(BaseModel):
+#     url : HttpUrl
+
+# site = website(url ="https://www.google.com")
+# print(site.url)
+
+# print("-"*100)
+
+# from pydantic import BaseModel, SecretStr
+
+# class User(BaseModel):
+#     username :str
+#     password : SecretStr
+
+# user = User(
+#     username = "pooja",
+#     password = "mypassword123"
+# )
+# print(user.password)
+# print(user.password.get_secret_value())
+
+# print("-"*100)
+
+# from pydantic import BaseModel
+# from uuid import UUID,uuid4
+
+# class Employee(BaseModel):
+#     employee_id : UUID
+#     name : str
+
+# emp = Employee(
+#     employee_id = uuid4(),
+#     name = "pooja"
+# )
+
+# print(emp.employee_id)
+
+# print("-"*100)
+
+# from pydantic import BaseModel,PositiveInt,NegativeInt
+# class numbers(BaseModel):
+#     age : PositiveInt
+#     temp : NegativeInt
+# data = numbers(age =25 ,temp = -5)
+# print(data)
+
+# print("-"*100)
+
+# from pydantic import BaseModel
+# from pydantic import IPvAnyAddress
+
+# class Server(BaseModel):
+#     ip_address : IPvAnyAddress
+
+# server = Server(ip_address = "192.168.1.999")
+# print(server.ip_address)
+
+
+#
+
+
+
+
+
+
+
+
+
+#from this revisoon of session 1 to session 8 of adity sir lecture
+#===============================================================================================================
+#this is normal python code 
+# print("="*20)
+
+# class Student:
+#     def __init__(self,name:str,age: int,gpa:float):
+#         self.name = name
+#         self.age = age
+#         self.gpa = gpa
+# s= Student(name = 99 ,age = "Twenty", gpa = False)
+
+# print(s.name, s.age, s.gpa)
+
+#this is pydantic code
+# print("="*20)
+# from pydantic import BaseModel
+
+# class Student(BaseModel):
+#     name : str
+#     age : int
+#     gpa:float
+
+# s = Student(name="Ram", age=21, gpa=2.9)
+# print(s)
+
+# print("="*20)
+
+# # Type coercion
+
+# raw_data1 = {
+#     "name" : "sham",
+#     "age"  :  "21",
+#     "gpa"   : "21.5"
+# }
+# s3 = Student(**raw_data1)
+
+# print(s3)
+# print(type(s3.name))
+# print(type(s3.age))
+# print(type(s3.gpa))
+
+# print("="*20)
+
+# from pydantic import BaseModel
+
+# class Student(BaseModel):
+#     name : str
+#     age : int
+#     gpa : float
+
+# sturegiinfo = {
+#     "name" :"Ram",
+#     "age" : "21",
+#     "gpa"  : "3.8"
+# }
+
+# s = Student(**sturegiinfo)
+# print(s)
+# print(type(s.name))
+# print(type(s.age))
+# print(type(s.gpa))
+
+
+#Topic 2: Required, Non-nullable, Nullable and Optional Fields
+
+# print("="*20)
+
+# #1. Required and Non-nullable
+
+
+# from pydantic import BaseModel
+
+# class Product(BaseModel):
+#     product_id : int
+#     name : str
+
+# product = Product(product_id= 101 , name = "pooja")
+
+# print(product)
+# print(product.name)
+# print(product.product_id)
+
+# #what happend if we dont proivide value
+
+# value = {
+#     "product_id" : 50,
+#     "name" : None
+# }
+
+# product = Product(**value) 
+
+
+#1.Required and Nullable
+
+# print("="*20)
+
+# from pydantic import BaseModel
+
+# class Product(BaseModel):
+#     name : str | None
+#     product_id : int
+
+# value = {
+#     "name" :  None, # here we can also put name 
+#     "product_id": 50
+# }
+
+# p = Product(**value)
+# print(p)
+
+# # here name is required hence eroro happen
+
+# from pydantic import BaseModel
+
+# class Product(BaseModel):
+#     name : str | None
+#     product_id : int
+
+# value = {
+    
+#     "product_id": 50
+# }
+
+# p = Product(**value)
+# print(p)
+
+
+#2.Optional and Non-nullable
+
+# print("="*20)
+
+# from pydantic import BaseModel
+
+# class Product(BaseModel):
+#     name : str  = "Ram"
+#     product_id : int
+
+# value = {
+    
+#     "product_id" : 50
+# }
+
+# p = Product(**value)
+# print(p) # Valid! Because Pydantic uses the default value.
+
+# # if value is none
+
+# from pydantic import BaseModel
+
+# class Product(BaseModel):
+#     name : str  = "Ram"
+#     product_id : int
+
+# value = {
+#     "name" : None,
+#     "product_id" : 50
+# }
+
+# p = Product(**value)
+# print(p) #erorr -- Why? Because the field accepts strings, not None.
+
+# 3.Optional and Nullable
+
+# from pydantic import BaseModel
+
+# class Product(BaseModel):
+#     product_id : int
+#     name : str | None = None
+
+# #if i not provided value of name
+
+# value1 = {
+#     "product_id" : 50
+# } 
+# p1 = Product(**value1)
+# print(p1)# here default value will used
+
+# # if i put str value
+
+# value2 = {
+#     "product_id" : 50,
+#     "name" : "pooja"}
+
+# p2 = Product(**value2)
+# print(p2)#real str value putting
+
+# #if i value provided None
+# value3 = {
+#     "product_id" : 50,
+#     "name" : None
+# }
+
+# p3 = Product(**value3)
+# print(p3)#using None as a value it is non nullable hence not error
+
+# print("="*20)
+
+# from pydantic import BaseModel
+
+# class Student(BaseModel):
+#     name: str
+#     email: str
+#     middle_name: str | None = None
+#     phone: str | None = None
+
+# My_value = {
+#     "name" : "pooja",
+#     "email" : "pooja@gmail.com"
+# }
+
+# MV = Student(**My_value)
+# print(MV)
+
+# print("="*20)
+
+#Topic 3: Default Values, default_factory and validate_default
+#1. Default values are not validated automatically
+
+#normal validation here deafult value not validatiing
+# from pydantic import BaseModel
+# class Product(BaseModel):
+#     product_id : int = "abc"
+
+# p = Product()
+# print(p)
+
+#with the deafult validatore
+# from pydantic import BaseModel,ValidationError,Field
+
+# class ValidateVal(BaseModel):
+#     product_id : int = Field(
+#         default = "xyz",
+#         validate_default=True
+#     )
+# try:
+#     p = ValidateVal()
+#     print(p)
+# except ValidationError as e:
+#     print(e.errors()[0]["msg"])
+
+
+# print("="*20)
+
+#default_factory?
+#We want every student to have their own separate subjects list.
+#For this purpose, Pydantic provides default_factory.
+
+# from pydantic import BaseModel,Field
+# class Student(BaseModel):
+#     name :str
+#     subjects : list[str] = Field(default_factory=list)
+
+# s1 = Student(name = "Ram")
+# s2 = Student(name = "sham")
+
+# s1.subjects.append("pyhton")
+# print(s1.subjects)
+# print(s2.subjects)
+
+# here i try with dict same like above code 
+# from pydantic import BaseModel,Field
+# class employee(BaseModel):
+#     name : str
+#     working_hours : dict[str,float]= Field(default_factory=dict)
+
+# c1 = employee(name= "pooja")
+# c2= employee(name = "rahul")
+
+# c2.working_hours.update({"monday":8.5,"tuseday": 5.30})
+
+# print(c1.working_hours)
+# print(c2.working_hours)
+
+#4. Dynamic default values – UUID and datetime
+
+# from datetime import datetime, UTC
+# from uuid import UUID, uuid4
+# from pydantic import BaseModel, Field
+
+# class Request(BaseModel):
+#     request_id: UUID = Field(default_factory=uuid4)
+
+#     created_at: datetime = Field(
+#         default_factory=lambda: datetime.now(UTC)
+#     )
+
+# r1 = Request()
+# r2 = Request()
+
+# print(r1)
+# print(r2)
+
+# print(r1.request_id == r2.request_id)
+# print(r1.created_at == r2.created_at)
+
+#Dynamic default based on another field
+
+# from pydantic import BaseModel, Field
+
+# class ModelData(BaseModel):
+#     model_name : str
+#     version :int = 1
+
+#     attribute_val : str= Field(
+#         default_factory=lambda data:
+#         f"{data["model_name"]}:{data["version"]}"
+#     )
+
+# a = ModelData(model_name = "gpt")
+
+# print(a)
+
+# from pydantic import BaseModel,Field
+# from uuid import UUID ,uuid4
+
+# class ExperimentRun(BaseModel):
+#     experiment_name :str
+#     run_id :UUID =Field(default_factory=uuid4)
+#     learning_rate :float = 0.001
+#     metrics :dict[str,float] = Field(default_factory=dict)
+
+# run1 = ExperimentRun(experiment_name = "model Training")
+# run2 = ExperimentRun(experiment_name="model testing")
+
+# print(run1)
+# print(run2)
+# print(run1.run_id != run2.run_id)
+
+# from pydantic import BaseModel,Field
+# from uuid import UUID,uuid4
+
+# class ModelDeployment(BaseModel):
+#     model_name :str 
+#     deployment_id :UUID =Field(default_factory=uuid4)
+#     tags : list[str] = Field(default_factory=list)
+#     config :dict [str,str] = Field(default_factory=dict)
+#     accuracy :float =Field(
+#         default = 0.95,
+#         validate_default=True
+#     )
+
+# m1 = ModelDeployment(model_name="model training")
+# m2 = ModelDeployment(model_name="model_testing")
+
+# print(m1)
+# print(m2)
+# print(m1.deployment_id == m2.deployment_id)
+
+# m2.tags.append("python")
+# print("m1 tags :",m1.tags)
+# print("m2 tags :",m2.tags)
+
+# m1.config["frammework"] = "pydantic"
+# print("m1 config :",m1.config)
+# print("m2 config :",m2.config)
+
+
+#Topic 4: Numeric Constraints in Pydantic
+
+# from decimal import Decimal
+# from pydantic import BaseModel,Field,ValidationError
+
+# class TrainingPydantic(BaseModel):
+#     id : int = Field (gt=0,le=1000)
+#     batch_size :int = Field(gt =0,multiple_of=8)
+#     learning_rate :float = Field(gt=0.0,lt=1.0,allow_inf_nan=False)
+#     budget_used :Decimal = Field(gt=0,max_digits=8,decimal_places=2)
+# try:
+#     t=TrainingPydantic(
+#     id =10,
+#     batch_size =32,
+#     learning_rate=0.01,
+#     budget_used =Decimal("150.50")
+#     )   
+# except ValidationError as e:
+#     print("Total errors:", e.error_count())
+
+#     for err in e.errors():
+#         print(err["loc"], "-->", err["msg"])
+# print(t)
+
+
+# from decimal import Decimal
+# from pydantic import BaseModel,Field,ValidationError
+
+# class Employee(BaseModel):
+#     employee_id : int = Field(gt=0,lt=500)
+#     salary : float = Field(gt=10000)
+#     experience : int = Field(ge=0)
+
+# try:
+#     e = Employee(employee_id = 203,
+#     salary = 55000.0,experience = 0
+#     )
+# except ValidationError as e:
+#     print("total error:", e.error_count())
+#     for err in e.errors():
+#         print(err["loc"],"->",err["msg"])
+# print(e)
+
+
+#Topic 5: String Constraints in Pydantic
+
+
+# from typing import Annotated
+# from pydantic import BaseModel,StringConstraints
+
+# cleanName = Annotated[
+#     str,
+#     StringConstraints(strip_whitespace=True,
+#     min_length=5,
+#     max_length=10,
+#     to_upper=True
+#     )
+# ]
+
+# class Student(BaseModel):
+#     name : cleanName
+
+# s = Student (name = " pooja ")
+# print(s)
+
+
+# from typing import Annotated
+# from pydantic import BaseModel,StringConstraints
+
+# RollNumberVal = Annotated[
+#     str,
+#     StringConstraints(
+#         strip_whitespace=True,
+#         to_upper=True,
+#         pattern=r"^[A-Za-z]{2,5}-\d{3}$"
+#     )
+# ]
+# class BWTClass(BaseModel):
+#     roll_no: RollNumberVal
+
+# r= BWTClass(roll_no= "ab-123")
+# print(r)
+
+
+# from typing import Annotated
+# from pydantic import BaseModel,ValidationError,StringConstraints
+
+# student_name = Annotated[
+#     str,
+#     StringConstraints(
+#         strip_whitespace=True,
+#         min_length= 1
+#     )
+# ]
+
+# Roll_number =Annotated[
+#     str,
+#     StringConstraints(
+#         min_length=2,
+#         max_length=6,
+#         pattern= "^[A-Za-z]{2,5}-\d{3}$",
+#         to_upper=True
+#     )
+# ]
+
+# class BWTClass(BaseModel):
+#     name : student_name
+#     roll_no : Roll_number
+
+# b1 = BWTClass(name = "    swamii      ",roll_no="po-123" )
+
+# print(b1)
+
+#Topic 6: List Constraints in Pydantic
+
+#List in Pydantic
+
+# from pydantic import BaseModel
+
+# probabilities = [0.5,"0.8",0.9]
+# class Prediction(BaseModel):
+#     probabilities : list[float]
+
+# p = Prediction(probabilities=probabilities)
+# print(p)
+
+#First probabilities = Where to put the data (model field).
+#Second probabilities = What data to put (Python list)
+#  First probabilities → Field name inside your Pydantic model.
+# Second probabilities → Python list variable containing your values..
+
+
+
+#2. What is PositiveInt?
+
+# from pydantic import BaseModel , PositiveInt
+
+# class Student(BaseModel):
+#     student_id : PositiveInt
+
+# s = Student(student_id= 101)
+# print(s)
+
+# #3. What is Annotated with Field?
+
+# from typing import Annotated
+# from pydantic import Field,BaseModel,PositiveInt,ValidationError
+
+# ProbVal = Annotated[
+#     float,
+#     Field(ge=0.0,le=1.0,allow_inf_nan=False)
+# ]
+# class NewClass(BaseModel):
+#     request_id: PositiveInt
+
+#     class_prob: list[ProbVal] = Field(
+#         min_length=2,
+#         max_length=10
+#     )
+#     embedding : list[ProbVal] = Field(
+#         min_length =3,
+#         max_length= 6,
+#         repr = False
+#     )
+
+# n = NewClass(
+#     request_id =101,
+#     class_prob = [0.5,0.8]
+#     embedding = [0.12,0.44,0.44]
+# )
+
+# print(n)
+# print(n.embedding)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#=========================today22-12-2026=======================
+#Strict Mode (strict=True)
+#Strict mode tells Pydantic not to convert one data type into another automatically.
+#strict=True means Pydantic will not allow automatic type conversion, even if the value is compatible with the expected type.
+
+# from pydantic import BaseModel,ConfigDict
+
+# class Student(BaseModel):
+#     model_config = ConfigDict(strict =True)
+#     name : str
+#     age : int
+
+# s1 = Student(name = "25",age = 25)
+# print(s1)
+
+# print("-"*20)
+# #Frozen Fields (frozen=True)
+# #A frozen field cannot be modified after the object is created.
+
+# from pydantic import BaseModel,Field
+
+# class Product(BaseModel):
+#     product_id : int
+#     name: str = Field(frozen=True)
+
+
+# p1 = Product(product_id= 101,name="pooja")
+
+# p1.name="rahul" # this is invalid coz already object created and we cant change value on name coz its  frozen
+
+# print(p1.name)
+
+# print("-"*20)
+
+
+# from pydantic import BaseModel,Field,ConfigDict,ValidationError
+# class MLConfig(BaseModel):
+#     model_config = ConfigDict(strict= True)
+#     model_name : str 
+#     epochs : int 
+#     learning_rate : float
+#     model_id : int = Field(frozen = True)
+# ml=MLConfig(
+#     model_name="Neural Network",
+#     epochs=10,
+#     learning_rate=0.01,
+#     model_id=101
+# )
+# print(ml)
+
+# #for strict validation
+# try:
+#     ml2 = MLConfig(
+#     model_name="Random Forest",
+#     epochs="10",
+#     learning_rate=0.02,
+#     model_id=102
+# )
+# except ValidationError as e:
+#     print(e)
+#     print("Error count:",e.error_count())
+#     for err in e.errors():
+#         print(err["loc"],"-->",err["msg"])
+
+
+#frozen field test
+# try:
+#     ml.model_id = 200
+#     print(ml)
+# except ValidationError as e:
+#     print(e)
+#     print("Error count:",e.error_count())
+#     for err in e.errors():
+#         print(err["loc"],"-->",err["msg"])
+
+#Topic 9: Model-level Frozen and Exclude Fields
+
+#model-level frozen=True
+
+# from pydantic import BaseModel ,ConfigDict,ValidationError
+
+# class Product(BaseModel):
+#     model_config = ConfigDict(frozen = True)
+
+#     product_id : int
+#     name : str
+#     price :float
+
+# p1 = Product(
+#     product_id=101,
+#     name="Laptop",
+#     price=50000)
+# print(p1)
+
+# try:
+#     p1.price=45000
+#     print(p1)
+# except ValidationError as e:
+#     print(e)
+#     print("error count:", e.error_count())
+#     for err in e.errors():
+#         print(err["loc"],"->",["msg"])
+
+#2. Exclude Fields
+
+#Sometimes we want to store a field in our model but don't want to include it in the serialized output.
+
+# print("-"*20)
+
+
+# from pydantic import BaseModel,Field
+# class User(BaseModel):
+#     username : str
+#     password : str = Field(exclude=True)
+#     email: str
+
+# user = User(
+#     username = "pooja",
+#     password = "secret123",
+#     email = "pooja@gmail.com"
+# )
+
+# print(user)
+# print(user.password)
+# print(user.model_dump_json())
+# print(user.model_dump())
+
+### most imp ########=
+# 1. frozen=True → Prevent modification.
+#2. exclude=True → Prevent inclusion in serialized output.
+
+
+# from pydantic import BaseModel,Field,ConfigDict,ValidationError
+
+# class Product(BaseModel):
+#     model_config = ConfigDict(strict=True)
+#     product_id : int = Field(frozen=True)
+#     name : str
+#     price : float= Field(exclude=True)
+
+# p = Product(
+#     product_id = 101,
+#     name = "bottel",
+#     price = 520 
+# )
+# print(p)
+# print(p.product_id)
+# print(p.model_dump())
+# try:
+#     p.product_id =102
+# except ValidationError as e:
+#     print(e)
+#     print("Error count:", e.error_count())
+#     for err in e.errors():
+#         print(err["loc"],"->",err["msg"])
+
+
+#Topic 10: Literal and Enum in Pydantic
+
+#literal - allows only the exact values specified in the type annotation
+
+
+# print("-"*20)
+
+# from typing import Literal
+# from pydantic import BaseModel
+
+# class order(BaseModel):
+#     order_id : int
+#     status :Literal["pending","completed","cancelled"]
+
+# o1 = order(order_id=101,status="pending")
+
+# print(o1)
+
+# o2= order(order_id=102,status="processing")
+# #here processing we not mentioned hence error cum up for o2
+
+# print("-"*20)
+
+# from typing import Literal
+# from pydantic import BaseModel,ValidationError
+# class ordermanagement(BaseModel):
+#     order_id : int
+#     customer_name : str
+#     status : Literal['pending','shipped','delivered']
+
+# o1= ordermanagement(
+#     order_id =101,
+#     customer_name ="rahul",
+#     status ='shipped')
+
+# print(o1)
+# try:
+#     o2=ordermanagement(status='cancelled')
+#     print(o2)
+# except ValidationError as e:
+#     print(e)
+
+
+# print("-"*20)
+
+#Enum-Enum stands for Enumeration It is used to define a collection of named constant values
+
+# from enum import Enum
+# from pydantic import BaseModel
+
+# class OrderStatus(str,Enum):
+#     PENDING = "pending"
+#     COMPLETED = "completed"
+#     CANCELLED = "cancelled"
+
+# class Order(BaseModel):
+#     order_id : int
+#     status : OrderStatus
+
+# o1 = Order(order_id = 101,status="pending")
+# print(o1)
+# print(o1.status)
+# print(o1.status.value)
+
+# print("-"*20)
+
+# from enum import Enum
+# from pydantic import BaseModel
+
+# class Department(str,Enum):
+#     IT = "it"
+#     HR = "hr"
+#     FINANCE = "finance"
+#     MARKETING = "marketing"
+
+# class EmployeeStatus(str,Enum):
+#     ACTIVE = "active"
+#     INACTIVE = "inactive"
+#     ON_LEAVE = "on_leave"
+
+# class Employee(BaseModel):
+#     employee_id: int
+#     name: str
+#     department: Department
+#     status: EmployeeStatus 
+
+# e1= Employee(
+#     employee_id = 101,
+#     name = "rahul",
+#     department = "it",
+#     status= "active"
+# )
+
+# print(e1)
+# print(e1.department.value)
+# print(e1.status.value)
+
+# e2 = Employee(
+#     employee_id=102,
+#     name="Priya",
+#     department="Sales", #here sales is not in department hecne creating error
+#     status="active"
+# )
+# print(e2)
+
+#Topic 11: UUID, Date, PastDate and AwareDatetime
+
+#1. UUID
+#Full form: Universally Unique Identifier.
+#UUID generates a unique identifier for an object or record.
+# print("-"*20)
+# from uuid import uuid4
+# from pydantic import BaseModel,Field
+
+# class User(BaseModel):
+#     user_id : str = Field (default_factory = lambda :str(uuid4()))
+#     name: str
+
+# u1 = User(name="pooja")
+# u2 = User(name = "ram")
+
+# print(u1)
+# print(u2)
+# print(u1.user_id == u2.user_id)
+
+# #here in str type pydantic also provides a dedicate UUId type
+# from uuid import UUID, uuid4
+# from pydantic import BaseModel
+
+# class User(BaseModel):
+#     user_id: UUID = Field(default_factory=uuid4)
+#     name: str
+
+# u3 = User(name="pooja")
+# print(u3)
+
+
+# print("-"*20)
+
+#Date==The date type stores a calendar date: year, month and day.
+
+# from datetime import date
+# from pydantic import BaseModel
+
+# class Employee(BaseModel):
+#     name:str
+#     joining_date : date
+
+# e1 = Employee(
+#     name = "Pooja",
+#     joining_date= "2026-12-22"
+#     #Pydantic converts a valid date string into a Python date object.
+# )
+
+# print(e1)
+# print(type(e1.joining_date)) 
+
+# print("-"*20)
+
+# PastDate-PastDate ensures that the supplied date is in the past.
+
+# from pydantic import BaseModel ,PastDate
+
+# class Employee(BaseModel):
+#     name :str
+#     date_of_birth : PastDate
+
+# e1 = Employee(
+#     name = "Pooja",
+#     date_of_birth = "1999-04-20"
+# )
+# print(e1)
+#here if your provide future date then it will pydantic raises a validationError
+
+# print("-"*20)
+
+#4. AwareDatetime
+
+#Naive datetime: Does not contain timezone information.
+#Aware datetime: Contains timezone information.
+
+
+# from datetime import datetime,timezone
+# from pydantic import BaseModel,AwareDatetime
+
+# class Event(BaseModel):
+#     event_name : str
+#     event_time : AwareDatetime
+# e1 = Event(
+#     event_name = "python workshop",
+#     event_time=datetime.now(timezone.utc)
+# )
+#If you provide a datetime without timezone information, validation fails.
+
+# print(e1)
+
+# print("-"*20)
+# from uuid import UUID,uuid4
+# from pydantic import BaseModel,Field,PastDate
+
+# class Employee(BaseModel):
+#     employee_id : UUID = Field(default_factory=uuid4)
+#     name : str 
+#     date_of_birth : PastDate
+
+# e1 = Employee(name= "pooja",date_of_birth= "1999-02-20")
+# e2 = Employee(name= "rahul",date_of_birth= "1998-02-20")
+
+# print(e1)
+# print(e2)
+# print(e1.employee_id == e2.employee_id)
+
+
+# print("-"*20)
+
+# from uuid import UUID,uuid4
+# from datetime import datetime ,timezone
+# from pydantic import BaseModel,AwareDatetime,Field
+
+# class Event(BaseModel):
+#     event_id : int = Field(default_factory = lambda :int(uuid4()))
+#     event_name : str
+#     event_time : AwareDatetime
+
+# e1 = Event(
+#     event_name = "pyhton workshop",
+#     event_time= datetime.now(timezone.utc)
+#     )
+
+# print(e1)
+# print(e1.event_time)
+
+# print("-"*20)
+
+#Topic 12: Special Types in Pydantic
+
+#SecretStr - is used to store sensitive information such as password ans API
+#key.its value is masked when displayed
+
+# from pydantic import BaseModel,SecretStr
+
+# class User(BaseModel):
+#     username : str
+#     password : SecretStr
+    
+# u1 = User(
+#     username ="pooja",
+#     password= "mypassword123"
+# )
+
+# print(u1)
+# print(u1.password)
+# print(u1.password.get_secret_value())
+
+#SecretStr hides the actual value in normal representations.
+#.get_secret_value() retrieves the original value.
+# print("-"*20)
+#2.EmailStr
+#EmailStr validates whether an input follows a valid emial address format
+
+# from pydantic import BaseModel,EmailStr
+
+# class User(BaseModel):
+#     name: str
+#     email: EmailStr
+
+# u1 = User(
+#     name= "pooja",
+#     email = "pooja@gmail.com"
+# )
+# here this give idea email format right or not
+# print(u1)
+# print("-"*20)
+#3.HttpUrl
+#HttpUrl validates an HTTP or HTTPS URL.
+
+# from pydantic import BaseModel,HttpUrl
+# class Website(BaseModel):
+#     name:str
+#     url: HttpUrl
+# w1 = Website(
+#     name = "chatgpt",
+#     url = "https://chatgpt.com/c/6b28ae10-d53c-83ee-af84-8ea77f87b65c")
+
+#here website url right format or not chekicng this
+# print(w1)
+# print("-"*20)
+#4.FilePath
+
+#FilePath checks that the given path points to an existing file.
+
+# from pydantic import BaseModel,FilePath
+
+# class Document(BaseModel):
+#     filename : FilePath
+
+# d1 = Document(
+#     filename = num.py
+# )
+
+# print(d1)
+
+# print("-"*20)
+
+#5. ByteSize
+#ByteSize validates and represents data sizes in bytes.
+
+# from pydantic import BaseModel, ByteSize
+
+# class FileInfo(BaseModel):
+#     file_size: ByteSize
+
+# f1 = FileInfo(file_size="10 MB")
+
+# print(f1)
+# print(f1.file_size)
+# print(f1.file_size.human_readable())
+#here file size bytes in kb,mb,gb to handle byteisize used
+
+# print("-"*20)
+#6.json
+#json validated json input and converts it into python object
+
+# from pydantic import BaseModel,Json
+
+# class Student(BaseModel):
+#     details : Json[dict]
+
+# s1 = Student(
+#     details='{"name":"pooja","age":27}'
+# )
+
+# print(s1)
+# print(type(s1.details))
+# print(s1.details["name"])
+
+#here json string convert python object for validating purpuse hence we used json
+
+# print("-"*20)
+
+# Topic 13: model_validate() and model_validate_json()
+
+#1.model_validate()-model_validate() validates Python objects, commonly dictionaries, and converts them into Pydantic model instances.
+
+
+# from pydantic import BaseModel
+
+# class Student(BaseModel):
+#     name :str
+#     age: int
+#     marks: float
+
+# data = {
+#     "name" : "pooja",
+#     "age" : 27,
+#     "marks" : 85.5
+# }
+
+# student = Student.model_validate(data)
+
+# print(student)
+# print(type(student))
+
+# print("-"*20)
+
+# from pydantic import BaseModel,ValidationError
+# class Product(BaseModel):
+#     product_id : int
+#     product_name : str
+#     price : float
+#     quantity : int
+
+# data = {
+#     "product_id" : 102,
+#     "product_name" : "pooja",
+#     "price": 45000,
+#     "quantity" : 3
+# }
+
+# p = Product.model_validate(data)
+# print(p)
+# print(type(p))
+
+# data2 = {
+#     "product_id": 103,
+#     "product_name": "Mouse",
+#     "quantity": 5
+# }
+
+# try:
+#     p2 = Product.model_validate(data2)
+#     print(p2)
+
+# except ValidationError as e:
+#     print(e)
+
+print("-"*20)
+#2. model_validate_json()-validates JSON data directly and creates a Pydantic model instance.
 
 from pydantic import BaseModel
-class product(BaseModel):
-    name :str
-    price : float
-    quantity : int
-print(product.model_json_schema())
 
+class Student(BaseModel):
+    name : str
+    age : int
+    marks :float
 
+json_data = """
+{"name" : "pooja",
+"age" : 27,
+"marks" : 85.5}"""
 
-from pydantic import BaseModel, Field
+student = Student.model_validate_json(json_data)
 
-class Product(BaseModel):
-    name: str = Field(description="Product name")
-    price: float = Field(gt=0, description="Product price")
-    quantity: int = Field(default=1, ge=1)
-
-print(Product.model_json_schema())
+print(student)
+print(type(student))

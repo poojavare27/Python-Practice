@@ -1,0 +1,16 @@
+[
+    {
+        "product_id": 101,
+        "product_name": "rice",
+        "category": "gggg",
+        "price": 250.0,
+        "quantity": 1
+    },
+    {
+        "product_id": 102,
+        "product_name": "dal",
+        "category": "gggg",
+        "price": 260.0,
+        "quantity": 1
+    }
+]
